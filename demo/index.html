@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@acrool/sse-broadcast 示範</title>
+    <style>
+        body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: #1c1c1c; }
+        h1 { font-size: 18px; margin: 0 0 12px; }
+        dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 12px; }
+        dt { color: #666; }
+        dd { margin: 0; font-family: ui-monospace, monospace; }
+        button { font: inherit; padding: 4px 10px; margin: 0 6px 6px 0; }
+        fieldset { border: 1px solid #ccc; margin: 0 0 12px; padding: 8px 12px; }
+        legend { color: #666; padding: 0 4px; }
+        ol { font-family: ui-monospace, monospace; font-size: 12px; margin: 0; padding-left: 28px; max-height: 50vh; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>@acrool/sse-broadcast 示範：多個分頁共用一條連線</h1>
+    <dl>
+        <dt>分頁編號</dt><dd id="tab-id"></dd>
+        <dt>角色</dt><dd id="role"></dd>
+        <dt>狀態</dt><dd id="status"></dd>
+        <dt>最後一個 tick</dt><dd id="last-tick"></dd>
+        <dt>收到的 tick 數</dt><dd id="tick-count">0</dd>
+        <dt>伺服器</dt><dd id="server-stats"></dd>
+    </dl>
+    <fieldset>
+        <legend>這個分頁</legend>
+        <button id="reconnect" type="button">reconnect()</button>
+        <button id="close" type="button">close()</button>
+    </fieldset>
+    <fieldset>
+        <legend>伺服器</legend>
+        <button id="drop" type="button">切斷所有連線</button>
+        <button id="refuse" type="button">切換：拒絕連線（503）</button>
+    </fieldset>
+    <ol id="log"></ol>
+    <script type="module" src="./main.ts"></script>
+</body>
+</html>
