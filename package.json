@@ -1,6 +1,6 @@
 {
   "name": "@acrool/sse-broadcast",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Framework-agnostic SSE client: fetch streaming, automatic reconnect, and one connection shared across browser tabs via broadcast-channel",
   "keywords": [
     "acrool",
